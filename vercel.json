@@ -34,6 +34,16 @@
       "source": "/faq/",
       "destination": "/faq.html",
       "permanent": true
+    },
+    {
+      "source": "/private-ai",
+      "destination": "/private-ai.html",
+      "permanent": true
+    },
+    {
+      "source": "/private-ai/",
+      "destination": "/private-ai.html",
+      "permanent": true
     }
   ]
 }

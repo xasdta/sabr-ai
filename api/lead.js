@@ -1,9 +1,9 @@
-// Audit request intake: validates the form, stores each lead as a private
+// Audit and private AI pilot request intake: validates the form, stores each lead as a private
 // JSON file in the sabr-ai-leads Blob store, and optionally emails a
 // notification when RESEND_API_KEY and LEAD_NOTIFY_EMAIL are configured.
 import { put } from '@vercel/blob';
 
-const LIMITS = { name: 120, email: 200, company: 160, role: 80, data: 120, goal: 4000 };
+const LIMITS = { name: 120, email: 200, company: 160, role: 80, data: 120, start: 120, goal: 4000 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const json = (body, status = 200) =>
@@ -57,15 +57,16 @@ async function notify(record) {
   if (!RESEND_API_KEY || !LEAD_NOTIFY_EMAIL) return;
 
   const text = [
-    `New 14-Day Audit request (${record.id})`,
+    `New Sabr AI request (${record.id})`,
     '',
     `Name: ${record.name}`,
     `Work email: ${record.email}`,
     `Company: ${record.company}`,
     `Role: ${record.role}`,
-    `Data today: ${record.data}`,
+    `Starting point: ${record.start || '(not provided)'}`,
+    `Where they are today: ${record.data}`,
     '',
-    'What they want AI agents to do:',
+    'What they want AI to do:',
     record.goal || '(not provided)',
     '',
     `Received: ${record.receivedAt}`,
@@ -78,7 +79,7 @@ async function notify(record) {
       from: LEAD_FROM_EMAIL || 'Sabr AI Leads <onboarding@resend.dev>',
       to: LEAD_NOTIFY_EMAIL.split(',').map(s => s.trim()),
       reply_to: record.email,
-      subject: `Audit request: ${record.company} (${record.name})`,
+      subject: `New request: ${record.company} (${record.name})`,
       text,
     }),
   });

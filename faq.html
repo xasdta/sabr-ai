@@ -1,15 +1,18 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FAQ — Sabr AI by Sabr Systems | Data Readiness for AI, Frisco TX</title>
-<meta name="description" content="Answers about the Sabr AI 14-day audit, read-only access, private-cloud deployment, on-site work in Dallas–Fort Worth, and the databases we support. Serving clients across the US.">
+<title>FAQ — Sabr AI by Sabr Systems | Data Readiness &amp; Private AI, Frisco TX</title>
+<meta name="description" content="Answers about the Sabr AI 14-day audit, the 30-day private AI pilot, where your data goes, private endpoints versus public AI APIs, on-site work in Dallas–Fort Worth, and the databases we support.">
 <link rel="canonical" href="https://sabrsystems.com/faq.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sabr AI — Frequently Asked Questions">
-<meta property="og:description" content="The 14-day audit, read-only access, private cloud, on-site DFW meetings, and supported databases.">
+<meta property="og:description" content="The 14-day audit, the private AI pilot, where your data goes, private versus public AI, and supported databases.">
 <meta property="og:url" content="https://sabrsystems.com/faq.html">
 <meta property="og:image" content="https://sabrsystems.com/assets/img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sabr AI: data made ready for AI, models run privately, and agents put to work">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://sabrsystems.com/assets/img/og.png">
+<meta name="theme-color" content="#F4F6F2">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -24,7 +27,7 @@
  "url": "https://sabrsystems.com/",
  "logo": "https://sabrsystems.com/assets/img/favicon.svg",
  "image": "https://sabrsystems.com/assets/img/og.png",
- "description": "Sabr Systems gets companies' data ready for AI and builds the AI agents that put it to work: database field mapping, a live cross-database query layer, a high-speed analytical store for LLM queries, and AI agents for reporting and automation, deployed inside the client's private cloud. Based in Frisco, TX (Dallas-Fort Worth), serving clients across the US.",
+ "description": "Sabr Systems gets companies' data ready for AI, runs their AI models privately, and builds the AI agents that put it to work: database field mapping, a live cross-database query layer, a high-speed analytical store for LLM queries, a managed private AI platform with OpenAI-compatible endpoints on isolated GPU capacity, and AI agents for reporting and automation. Based in Frisco, TX (Dallas-Fort Worth), serving clients across the US.",
  "email": "intake@sabrsystems.com",
  "priceRange": "$$$$",
  "address": {
@@ -113,6 +116,11 @@
   "semantic layer",
   "analytical data store",
   "LLM data access",
+  "private AI inference",
+  "private LLM endpoints",
+  "AI gateway",
+  "AI cost control",
+  "LLM fine-tuning",
   "AI agents",
   "MySQL",
   "PostgreSQL",
@@ -129,6 +137,16 @@
      "name": "14-Day Data & AI Readiness Audit"
     },
     "price": "18500",
+    "priceCurrency": "USD"
+   },
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "30-Day Private AI Pilot",
+     "description": "One dedicated, OpenAI-compatible private endpoint, one real workload, and a side-by-side quality and cost test."
+    },
+    "price": "14500",
     "priceCurrency": "USD"
    },
    {
@@ -156,6 +174,23 @@
     "@type": "Offer",
     "itemOffered": {
      "@type": "Service",
+     "name": "Private AI Platform",
+     "description": "Managed private inference endpoints on isolated GPU capacity, with usage metering, cost controls, tracing and audit logs. Monthly plans from $2,500."
+    },
+    "price": "2500",
+    "priceCurrency": "USD"
+   },
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "LLM Fine-Tuning & Evaluation"
+    }
+   },
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Service",
      "name": "Custom AI Agent Development"
     }
    },
@@ -164,7 +199,9 @@
     "itemOffered": {
      "@type": "Service",
      "name": "Managed AI Data Engine & Agent Operations"
-    }
+    },
+    "price": "9500",
+    "priceCurrency": "USD"
    }
   ]
  }
@@ -181,7 +218,7 @@
    "name": "What do we get from the 14-day audit?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "A schema and architecture audit across your databases, a plain-English dictionary for your core tables and KPIs, a working AI agent demo on your own data, and a fixed-price blueprint for the full rollout. The audit fee is credited toward the full setup."
+    "text": "A schema and architecture audit across your databases, a plain-English dictionary for your core tables and KPIs, a working AI agent demo on your own data, a workload placement plan showing what belongs on public APIs, shared or dedicated private capacity, and a fixed-price blueprint for the full rollout. The audit fee is credited toward the full setup."
    }
   },
   {
@@ -197,7 +234,63 @@
    "name": "Where does our data go?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "It stays in your environment. The databases, analytical store and AI agents run inside your private cloud, and we sign a mutual NDA before reviewing any schema."
+    "text": "Your databases, analytical store and AI agents run inside your private cloud, and we sign a mutual NDA before reviewing any schema. If you use our Private AI Platform, your prompts and outputs are processed on isolated GPU capacity we rent and operate for you, or inside your own cloud account if you prefer. They are never used to train models, and content is not retained unless you turn logging on."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the Private AI Platform?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A managed way to run AI models privately. You get your own OpenAI-compatible endpoint on isolated GPU capacity, with usage and cost dashboards, budgets and alerts, request tracing, access controls and audit logs. We rent the capacity from specialist GPU providers and operate it, so your team does not have to run GPU infrastructure."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you own the GPUs or the data center?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. We rent capacity from specialist GPU cloud providers and work across more than one of them, which lets us move your endpoint if prices or availability change. On the Dedicated plan we can also deploy inside your own AWS, Azure or Google Cloud account."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is private AI cheaper than a public AI API?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not always. At low volume a public API is usually cheaper, because you pay per token and nothing when idle. Dedicated capacity is a flat monthly cost that pays off at steady, heavy use, or when your data rules require isolation. We model all three options (public API, shared private and dedicated private) and show you the break-even volume before you commit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which models can we run, and can we still use OpenAI or Anthropic?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "We run leading open-weight models and models fine-tuned on your data. Many teams keep a frontier public API for work that is not sensitive, under their own vendor agreement. The gateway routes each request by your policy, so sensitive work stays private and you can change models without rewriting your applications."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How hard is it to switch from the API we use today?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Usually small code changes. The endpoints follow the same request and response format as the OpenAI API, so most applications only need a new endpoint address and key. The 30-day pilot moves one real workload so you can see the effort and the results before you commit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does the 30-day Private AI Pilot include?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "One dedicated private endpoint with compute included, one real workload moved off a public API, a side-by-side quality, latency and cost test on your own examples, a cost model with the break-even volume, and a data-flow and security summary for your review. It costs $14,500, and half is credited toward any Private AI plan you sign within 60 days."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do we need our data cleaned up before using private AI?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. If you already use AI and mainly need control, privacy and cost visibility, you can start with the Private AI Pilot. If you want AI to report on or act on your company databases, the data usually needs mapping first, and the 14-day audit is the better starting point."
    }
   },
   {
@@ -205,7 +298,7 @@
    "name": "Our data is already clean and documented. Do we have to start at Stage 1?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. If your fields and relationships are already mapped, we start at Stage 3: building the analytical store, connecting LLMs and deploying agents."
+    "text": "No. If your fields and relationships are already mapped, we start at Stage 3: building the analytical store, running your models and deploying agents."
    }
   },
   {
@@ -228,89 +321,126 @@
 }
 </script>
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.css"><script defer src="/_vercel/insights/script.js"></script></head>
 <body>
-<div class="topbar"><div class="wrap">Senior Data &amp; AI Engineers · S&amp;P 500 Experience · 25+ Years Collective Software, Database &amp; Infrastructure Experience</div></div>
-
 <header class="site-header">
   <div class="wrap nav">
-    <a class="logo" href="/"><svg class="logo-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M32 14L50 23L32 32L14 23Z"/><path d="M14 32L32 41L50 32"/><path d="M14 41L32 50L50 41"/></svg><span>Sabr AI <small>by Sabr Systems</small></span></a>
+    <a class="logo" href="/"><svg class="logo-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M32 14L50 23L32 32L14 23Z"/><path d="M14 32L32 41L50 32"/><path d="M14 41L32 50L50 41"/></svg><span>Sabr AI <small>by Sabr Systems</small></span></a>
     <ul class="nav-links">
-      <li><a href="/#problem">Why AI Fails</a></li>
-      <li><a href="/#architecture">How It Works</a></li>
-      <li><a href="/#agents">AI Agents</a></li>
+      <li><a href="/#problem">Why AI fails</a></li>
+      <li><a href="/#architecture">How it works</a></li>
+      <li><a href="/private-ai.html">Private AI</a></li>
+      <li><a href="/#agents">Agents</a></li>
       <li><a href="/#pricing">Pricing</a></li>
       <li><a href="/faq.html" aria-current="page">FAQ</a></li>
     </ul>
-    <a class="nav-mobile-link" href="/" >Home</a>
-    <a class="btn btn-primary nav-cta" href="/#audit">Book 14-Day Audit</a>
+    <a class="btn btn-primary btn-sm nav-cta" href="/#audit">Book a call</a>
+    <details class="mnav"><summary>Menu</summary><nav class="mnav-panel">
+      <a href="/#problem">Why AI fails</a>
+      <a href="/#architecture">How it works</a>
+      <a href="/private-ai.html">Private AI</a>
+      <a href="/#agents">Agents</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/faq.html" aria-current="page">FAQ</a>
+      <a class="btn btn-primary btn-lg" href="/#audit">Book a call</a>
+    </nav></details>
   </div>
 </header>
+
 <main>
-<section class="sec faq-sec">
+<section class="sec">
   <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Frequently Asked Questions</p>
-      <h1 class="faq-h1">Questions We Hear Before a 14-Day Audit</h1>
-      <p>Straight answers about how we work with your databases, where your data lives, and how engagements start. Based in Frisco, TX (Dallas–Fort Worth), serving clients across the US. On-site meetings available.</p>
-    </div>
+    <header class="sh">
+      <p class="sh-k"><span>FAQ</span>Frequently asked questions</p>
+      <h1>Questions we hear before an audit <em>or a Private AI pilot.</em></h1>
+      <p class="sh-p">Straight answers about how we work with your databases, where your data and prompts go, what private AI costs, and how engagements start.</p>
+    </header>
     <div class="faq-list">
       <details class="faq-item" open>
-        <summary><h2>What do we get from the 14-day audit?</h2></summary>
-        <p>A schema and architecture audit across your databases, a plain-English dictionary for your core tables and KPIs, a working AI agent demo on your own data, and a fixed-price blueprint for the full rollout. The audit fee is credited toward the full setup.</p>
+        <summary><h2>What do we get from the 14-day audit?</h2><span class="st-x" aria-hidden="true"></span></summary>
+        <p>A schema and architecture audit across your databases, a plain-English dictionary for your core tables and KPIs, a working AI agent demo on your own data, a workload placement plan showing what belongs on public APIs, shared or dedicated private capacity, and a fixed-price blueprint for the full rollout. The audit fee is credited toward the full setup.</p>
       </details>
       <details class="faq-item">
-        <summary><h2>Do you need write access to our production databases?</h2></summary>
+        <summary><h2>Do you need write access to our production databases?</h2><span class="st-x" aria-hidden="true"></span></summary>
         <p>No. We work with read-only access to production. Heavy AI queries run against the analytical store, never your live customer-facing databases.</p>
       </details>
       <details class="faq-item">
-        <summary><h2>Where does our data go?</h2></summary>
-        <p>It stays in your environment. The databases, analytical store and AI agents run inside your private cloud, and we sign a mutual NDA before reviewing any schema.</p>
+        <summary><h2>Where does our data go?</h2><span class="st-x" aria-hidden="true"></span></summary>
+        <p>Your databases, analytical store and AI agents run inside your private cloud, and we sign a mutual NDA before reviewing any schema. If you use our Private AI Platform, your prompts and outputs are processed on isolated GPU capacity we rent and operate for you, or inside your own cloud account if you prefer. They are never used to train models, and content is not retained unless you turn logging on.</p>
       </details>
       <details class="faq-item">
-        <summary><h2>Our data is already clean and documented. Do we have to start at Stage 1?</h2></summary>
-        <p>No. If your fields and relationships are already mapped, we start at Stage 3: building the analytical store, connecting LLMs and deploying agents.</p>
+        <summary><h2>What is the Private AI Platform?</h2><span class="st-x" aria-hidden="true"></span></summary>
+        <p>A managed way to run AI models privately. You get your own OpenAI-compatible endpoint on isolated GPU capacity, with usage and cost dashboards, budgets and alerts, request tracing, access controls and audit logs. We rent the capacity from specialist GPU providers and operate it, so your team does not have to run GPU infrastructure.</p>
       </details>
       <details class="faq-item">
-        <summary><h2>Do you work on-site in Frisco and Dallas?</h2></summary>
+        <summary><h2>Do you own the GPUs or the data center?</h2><span class="st-x" aria-hidden="true"></span></summary>
+        <p>No. We rent capacity from specialist GPU cloud providers and work across more than one of them, which lets us move your endpoint if prices or availability change. On the Dedicated plan we can also deploy inside your own AWS, Azure or Google Cloud account.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h2>Is private AI cheaper than a public AI API?</h2><span class="st-x" aria-hidden="true"></span></summary>
+        <p>Not always. At low volume a public API is usually cheaper, because you pay per token and nothing when idle. Dedicated capacity is a flat monthly cost that pays off at steady, heavy use, or when your data rules require isolation. We model all three options (public API, shared private and dedicated private) and show you the break-even volume before you commit.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h2>Which models can we run, and can we still use OpenAI or Anthropic?</h2><span class="st-x" aria-hidden="true"></span></summary>
+        <p>We run leading open-weight models and models fine-tuned on your data. Many teams keep a frontier public API for work that is not sensitive, under their own vendor agreement. The gateway routes each request by your policy, so sensitive work stays private and you can change models without rewriting your applications.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h2>How hard is it to switch from the API we use today?</h2><span class="st-x" aria-hidden="true"></span></summary>
+        <p>Usually small code changes. The endpoints follow the same request and response format as the OpenAI API, so most applications only need a new endpoint address and key. The 30-day pilot moves one real workload so you can see the effort and the results before you commit.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h2>What does the 30-day Private AI Pilot include?</h2><span class="st-x" aria-hidden="true"></span></summary>
+        <p>One dedicated private endpoint with compute included, one real workload moved off a public API, a side-by-side quality, latency and cost test on your own examples, a cost model with the break-even volume, and a data-flow and security summary for your review. It costs $14,500, and half is credited toward any Private AI plan you sign within 60 days.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h2>Do we need our data cleaned up before using private AI?</h2><span class="st-x" aria-hidden="true"></span></summary>
+        <p>No. If you already use AI and mainly need control, privacy and cost visibility, you can start with the Private AI Pilot. If you want AI to report on or act on your company databases, the data usually needs mapping first, and the 14-day audit is the better starting point.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h2>Our data is already clean and documented. Do we have to start at Stage 1?</h2><span class="st-x" aria-hidden="true"></span></summary>
+        <p>No. If your fields and relationships are already mapped, we start at Stage 3: building the analytical store, running your models and deploying agents.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h2>Do you work on-site in Frisco and Dallas?</h2><span class="st-x" aria-hidden="true"></span></summary>
         <p>Yes. We hold discovery workshops and readouts in person across Dallas-Fort Worth; most build work happens remotely inside your environment.</p>
       </details>
       <details class="faq-item">
-        <summary><h2>Which databases do you work with?</h2></summary>
+        <summary><h2>Which databases do you work with?</h2><span class="st-x" aria-hidden="true"></span></summary>
         <p>MySQL, PostgreSQL, SQL Server, Oracle and major cloud databases.</p>
       </details>
     </div>
   </div>
 </section>
 
-<section class="sec sec-cta">
+<section class="sec t-dark">
   <div class="wrap cta-grid">
     <div>
-      <p class="eyebrow">Get Started in 14 Days</p>
-      <h2>Let’s Get Your Data Ready for AI &amp; Deploy Your Agents</h2>
+      <p class="kicker">Get started</p>
+      <h2>Still have a question? <em>Ask an engineer.</em></h2>
       <p>You’ll speak directly with a Senior Partner at Sabr Systems.</p>
       <p class="contact"><a href="mailto:intake@sabrsystems.com">intake@sabrsystems.com</a></p>
-      <p class="contact-loc">Based in Frisco, TX (Dallas–Fort Worth), serving clients across the US. On-site meetings available.</p>
+      <p>Based in Frisco, TX (Dallas–Fort Worth), serving clients across the US. On-site meetings available.</p>
     </div>
-    <div class="faq-cta"><a class="btn btn-primary btn-lg" href="/#audit">Book Your 14-Day Data &amp; AI Audit →</a><a class="btn btn-ghost btn-lg faq-ghost" href="/#architecture">See How It Works</a></div>
+    <div class="cta-btns"><a class="btn btn-primary btn-lg" href="/#audit">Book your audit or pilot</a><a class="btn btn-ghost btn-lg" href="/private-ai.html">See the Private AI platform</a></div>
   </div>
 </section>
 </main>
 
-<footer class="site-footer"><div class="wrap foot">
-  <div><a class="logo" href="/"><svg class="logo-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M32 14L50 23L32 32L14 23Z"/><path d="M14 32L32 41L50 32"/><path d="M14 41L32 50L50 41"/></svg><span>Sabr AI <small>by Sabr Systems</small></span></a>
-  <p>Sabr Systems gets your company’s data ready for AI: we map your database fields, transfer your data into a high-speed analytical store, and deploy the AI agents that report, automate, and give your team instant access to data.</p>
+<footer class="site-footer t-dark"><div class="wrap foot">
+  <div><a class="logo" href="/"><svg class="logo-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M32 14L50 23L32 32L14 23Z"/><path d="M14 32L32 41L50 32"/><path d="M14 41L32 50L50 41"/></svg><span>Sabr AI <small>by Sabr Systems</small></span></a>
+  <p>Sabr Systems gets your company’s data ready for AI, runs your models privately on isolated capacity, and deploys the AI agents that report, automate, and give your team instant access to data.</p>
   <p class="foot-loc">Based in Frisco, TX (Dallas–Fort Worth), serving clients across the US. On-site meetings available.</p>
   <p class="foot-contact"><a href="mailto:intake@sabrsystems.com">intake@sabrsystems.com</a></p></div>
   <div class="foot-side">
     <ul class="foot-links">
       <li><a href="/">Home</a></li>
-      <li><a href="/#architecture">How It Works</a></li>
-      <li><a href="/#agents">AI Agents</a></li>
+      <li><a href="/#architecture">How it works</a></li>
+      <li><a href="/private-ai.html">Private AI</a></li>
+      <li><a href="/#agents">Agents</a></li>
       <li><a href="/#pricing">Pricing</a></li>
       <li><a href="/faq.html">FAQ</a></li>
-      <li><a href="/#audit">Book 14-Day Audit</a></li>
+      <li><a href="/#audit">Book a call</a></li>
     </ul>
     <p class="copy">© 2026 Sabr Systems LLC. All rights reserved.</p>
   </div>

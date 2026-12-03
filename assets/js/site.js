@@ -26,34 +26,49 @@ const D = [
    bw:"✗ Conflicting formulas · no column-level security · production overload risk",
    gs:"Official KPI formulas locked · role-based column security · analytical store",
    go:"“October recognized revenue was $4.86M (+18.4% YoY, $112K above budget), and operating profit was $1.28M (26.4% margin).”",
-   ga:"✓ Report compiled automatically · each department head sees only their permitted data" }
+   ga:"✓ Report compiled automatically · each department head sees only their permitted data" },
+ { q:"Summarize this vendor contract and flag unusual indemnity terms. It contains customer names and pricing.",
+   bl:"Using a public AI API directly", bp:"No control or visibility", gp:"Private & measured",
+   bs:"Public AI API · shared, third-party infrastructure",
+   bo:"“A summary came back, but the full contract left your network. You can’t confirm what was retained or which model version answered, and this month’s AI invoice came in 2.3× forecast with no breakdown by team.”",
+   bw:"✗ Data left your boundary · no audit trail · no budget by team",
+   gs:"Sabr private endpoint · policy route: Legal → private model",
+   go:"“3 unusual indemnity clauses flagged (sections 9.2, 11.4 and 14.1). The contract never left your boundary, and the request, model version and user are in the audit log.”",
+   ga:"✓ Answered in 1.8 s on a private endpoint · Legal’s budget 41% used, alert at 80%" }
 ];
 const $=id=>document.getElementById(id);
 function show(i){const d=D[i];document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.i==i));
  $('d-q').textContent=d.q;$('d-bs').textContent=d.bs;$('d-bo').textContent=d.bo;$('d-bw').textContent=d.bw;
- $('d-gs').textContent=d.gs;$('d-go').textContent=d.go;$('d-ga').textContent=d.ga;}
+ $('d-gs').textContent=d.gs;$('d-go').textContent=d.go;$('d-ga').textContent=d.ga;
+ $('d-bl').textContent=d.bl||'Without Sabr architecture';$('d-bp').textContent=d.bp||'Fails or times out';$('d-gp').textContent=d.gp||'Sub-second & automated';}
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>show(+t.dataset.i)));show(0);
 // Audit form: saves the request via /api/lead; falls back to a pre-filled email if that fails
 const form=document.querySelector('.form');
 form.addEventListener('submit',async e=>{
  e.preventDefault();
  const f=form.elements,v=n=>f[n].value.trim(),btn=form.querySelector('button'),note=form.querySelector('.form-note');
- const data={name:v('name'),email:v('email'),company:v('company'),role:v('role'),data:v('data'),goal:v('goal'),website:v('website')};
+ const data={name:v('name'),email:v('email'),company:v('company'),role:v('role'),data:v('data'),start:f.start.selectedOptions[0].text,goal:v('goal'),website:v('website')};
  btn.disabled=true;btn.textContent='Sending…';
  try{
   const res=await fetch('/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});
   const out=await res.json().catch(()=>({}));
-  if(res.status===400){note.textContent=out.error||'Please check the form and try again.';btn.disabled=false;btn.textContent='Submit & Schedule Your Call →';return;}
+  if(res.status===400){note.textContent=out.error||'Please check the form and try again.';btn.disabled=false;btn.textContent='Submit & schedule your call';return;}
   if(!res.ok)throw new Error(out.error);
   form.innerHTML='<h3>Thank you, '+data.name.split(' ')[0].replace(/[<>&"]/g,'')+'. Your request is in.</h3><p class="form-done">A Senior Partner at Sabr Systems will reply to <b></b> to schedule your call. Questions in the meantime: intake@sabrsystems.com</p>';
   form.querySelector('.form-done b').textContent=data.email;
  }catch{
-  const body=['Name: '+data.name,'Work email: '+data.email,'Company: '+data.company,'Role: '+data.role,'Data today: '+data.data,'','What we want AI agents to do:',data.goal].join('\n');
-  window.location.href='mailto:intake@sabrsystems.com?subject='+encodeURIComponent('Sabr AI 14-Day Audit Request: '+data.company)+'&body='+encodeURIComponent(body);
+  const body=['Name: '+data.name,'Work email: '+data.email,'Company: '+data.company,'Role: '+data.role,'Starting point: '+data.start,'Where we are today: '+data.data,'','What we want AI to do:',data.goal].join('\n');
+  window.location.href='mailto:intake@sabrsystems.com?subject='+encodeURIComponent('Sabr AI request: '+data.company)+'&body='+encodeURIComponent(body);
   note.textContent='We couldn’t send that automatically, so your email app should open with your details filled in. You can also email intake@sabrsystems.com directly.';
-  btn.disabled=false;btn.textContent='Submit & Schedule Your Call →';
+  btn.disabled=false;btn.textContent='Submit & schedule your call';
  }
 });
+
+// Phone menu closes when a link in it is chosen
+document.querySelectorAll('.mnav-panel a').forEach(a=>a.addEventListener('click',()=>a.closest('details').removeAttribute('open')));
+// Pricing and path buttons pre-select the matching starting point in the form
+document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{const s=form.elements.start;if(s)s.value=a.dataset.pick;}));
+{const p=new URLSearchParams(location.search).get('start'),s=form.elements.start;if(p&&[...s.options].some(o=>o.value===p))s.value=p;}
 
 // Hero data journey: light each station in turn, send a packet down the pipe, then play that card's picture
 {

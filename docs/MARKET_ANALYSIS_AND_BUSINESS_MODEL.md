@@ -21,3 +21,11 @@ To use LLMs and AI agents to report, answer questions, and automate functions ac
 - **Stage 2 — Connect:** A unified, read-only query layer that joins live tables across MySQL, PostgreSQL, SQL Server, and Oracle in place.
 - **Stage 3 — Transfer:** Streams mapped data into a high-speed columnar analytical store built for heavy LLM workloads.
 - **Stage 4 — Automate:** Deploys role-secured AI data access and reporting for employees, plus AI agents that monitor incoming data and trigger business workflows automatically.
+
+---
+
+## 3. December 2026 Update: Private AI Platform (Stage 4 · Run)
+
+The architecture is now five stages. A managed **Private AI Platform** sits between Transfer and Automate: OpenAI-compatible endpoints on isolated GPU capacity rented from specialist providers (or deployed in the client's own cloud), with data boundaries, usage and cost controls, tracing, audit logs and policy routing to public APIs where the client allows it. Automate becomes Stage 5.
+
+Clients can now start in three places: Stage 1 (data needs mapping), Stage 3 (data already clean) or Stage 4 (already using AI and needs privacy and cost control, via a 30-day pilot). Current packages and prices are in `README.md`.
