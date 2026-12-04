@@ -10,13 +10,13 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const LEVELS = 6;
 
-  // One soft glow, drawn once and stamped for hubs and pulses
-  const sprite = (() => {
+  // A soft glow, drawn once per colour and stamped for hubs and pulses
+  const sprite = (rgb, core) => {
     const c = document.createElement('canvas'); c.width = c.height = 64;
     const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-    r.addColorStop(0, 'rgba(225,240,255,1)'); r.addColorStop(.18, 'rgba(150,205,255,.85)'); r.addColorStop(.5, 'rgba(90,140,255,.22)'); r.addColorStop(1, 'rgba(60,100,255,0)');
+    r.addColorStop(0, core); r.addColorStop(.18, `rgba(${rgb},.85)`); r.addColorStop(.5, `rgba(${rgb},.22)`); r.addColorStop(1, `rgba(${rgb},0)`);
     g.fillStyle = r; g.fillRect(0, 0, 64, 64); return c;
-  })();
+  };
 
   function constellation(host) {
     const k = Math.max(.2, Math.min(1, +host.dataset.flow || 1));
@@ -26,7 +26,13 @@
     host.prepend(cv);
     const ctx = cv.getContext('2d');
     const A = .72 + .28 * k;
-    const linkStyle = Array.from({ length: LEVELS }, (_, i) => `rgba(120,160,255,${(((i + 1) / LEVELS) * .46 * A).toFixed(3)})`);
+    // Colours come from CSS so light and dark bands can share the artwork
+    const cs = getComputedStyle(host), css = (n, d) => cs.getPropertyValue(n).trim() || d;
+    const NET = css('--net', '120,160,255'), NODE_A = +css('--net-node', '.9'), LINK_A = +css('--net-link', '.46');
+    const light = NET !== '120,160,255';
+    const hubSprite = sprite(css('--net-glow', '150,205,255'), light ? `rgba(${css('--net-glow', '59,91,253')},.9)` : 'rgba(225,240,255,1)');
+    const pulseSprite = sprite(css('--net-pulse', '150,205,255'), light ? `rgba(${css('--net-pulse', '22,182,201')},1)` : 'rgba(225,240,255,1)');
+    const linkStyle = Array.from({ length: LEVELS }, (_, i) => `rgba(${NET},${(((i + 1) / LEVELS) * LINK_A * A).toFixed(3)})`);
     let W = 0, H = 0, D = 150, P = [], Q = [], raf = 0, on = false, last = 0, mx = -1e4, my = -1e4;
     let seed = 20261203; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 
@@ -98,28 +104,28 @@
       for (let l = 0; l < LEVELS; l++) { ctx.strokeStyle = linkStyle[l]; ctx.stroke(paths[l]); }
       // The pointer joins the network
       if (mx > -1e3) {
-        ctx.strokeStyle = `rgba(150,195,255,${(.38 * A).toFixed(3)})`; ctx.beginPath();
+        ctx.strokeStyle = `rgba(${NET},${(LINK_A * .85 * A).toFixed(3)})`; ctx.beginPath();
         for (const p of P) if (Math.hypot(p.x - mx, p.y - my) < D * 1.1) { ctx.moveTo(mx, my); ctx.lineTo(p.x, p.y); }
         ctx.stroke();
       }
       // Points, with a few larger hubs that glow
-      ctx.fillStyle = `rgba(195,214,255,${(.9 * A).toFixed(3)})`; ctx.beginPath();
+      ctx.fillStyle = light ? `rgba(${NET},${(NODE_A * A).toFixed(3)})` : `rgba(195,214,255,${(NODE_A * A).toFixed(3)})`; ctx.beginPath();
       for (const p of P) { if (p.hub) continue; ctx.moveTo(p.x + 1.6, p.y); ctx.arc(p.x, p.y, 1.6, 0, 6.283); }
       ctx.fill();
       const now = performance.now() * .0015;
       for (const p of P) {
         if (!p.hub) continue;
         const s = 18 + 4 * Math.sin(now + p.tw);
-        ctx.globalAlpha = .55 * A; ctx.drawImage(sprite, p.x - s / 2, p.y - s / 2, s, s); ctx.globalAlpha = 1;
-        ctx.fillStyle = 'rgba(225,236,255,.95)'; ctx.beginPath(); ctx.arc(p.x, p.y, 2.3, 0, 6.283); ctx.fill();
+        ctx.globalAlpha = (light ? .35 : .55) * A; ctx.drawImage(hubSprite, p.x - s / 2, p.y - s / 2, s, s); ctx.globalAlpha = 1;
+        ctx.fillStyle = light ? `rgba(${NET},.9)` : 'rgba(225,236,255,.95)'; ctx.beginPath(); ctx.arc(p.x, p.y, 2.3, 0, 6.283); ctx.fill();
       }
       // Pulses travelling along links, lighting the link they are on
       for (const q of Q) {
         if (q.i < 0) continue;
         const a = P[q.i], b = P[q.j], x = a.x + (b.x - a.x) * q.k, y = a.y + (b.y - a.y) * q.k;
-        ctx.strokeStyle = `rgba(150,210,255,${(.55 * A).toFixed(3)})`; ctx.lineWidth = 1.4;
+        ctx.strokeStyle = light ? `rgba(${css('--net-pulse', '22,182,201')},${(.6 * A).toFixed(3)})` : `rgba(150,210,255,${(.55 * A).toFixed(3)})`; ctx.lineWidth = 1.4;
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(x, y); ctx.stroke(); ctx.lineWidth = 1;
-        ctx.drawImage(sprite, x - 14, y - 14, 28, 28);
+        ctx.drawImage(pulseSprite, x - 14, y - 14, 28, 28);
       }
     }
 

@@ -39,7 +39,7 @@ Static site; no build step.
 | `index.html` | Home: hero with animated workflow card, the three services, how it works, demo, engagements (no prices), team, consultation form |
 | `private-ai.html` | Private AI Platform: who it's for, features, public-vs-private comparison, the pilot, plans, add-ons, example deployments |
 | `faq.html` | Frequently asked questions (with FAQ structured data) |
-| `assets/css/site.css` | Styles (plain CSS, design tokens on `:root`; `.dark` for navy bands) |
+| `assets/css/site.css` | Styles (plain CSS, design tokens on `:root`; `.day` for the light gradient bands that carry the background animation) |
 | `assets/js/site.js` | Home page: hero workflow card cycle, workflow animations that play on scroll, demo tabs, and the consultation form (posts to `/api/lead`) |
 | `assets/js/flow.js` | Constellation-network background for the navy bands (any element with `data-flow`), plus the phone menu |
 | `api/lead.js` | Saves each request to private Vercel Blob storage and emails intake@sabrsystems.com via Resend |
@@ -48,7 +48,7 @@ Static site; no build step.
 
 The header and footer are repeated in all three pages; change them in each. Pages use an inline SVG icon sprite at the top of `<body>`.
 
-Design: Plus Jakarta Sans throughout; white and navy with one cobalt accent; icon cards and product-style visuals. The background animation (`flow.js`) is a slow constellation network with pulses travelling along its links; it pauses off screen and renders a still frame when the visitor prefers reduced motion. Buttons have no arrows. No prices are published anywhere on the site.
+Design ("Daylight", chosen by the owner): Figtree throughout; light bands with soft blue and teal light, one blue accent (#3B5BFD), pill buttons, rounded cards, light footer. Copy is plain English for business readers: no field codes or developer jargon in the main pages. The background animation (`flow.js`) is a slow constellation network with pulses travelling along its links; it pauses off screen and renders a still frame when the visitor prefers reduced motion. Buttons have no arrows. No prices are published anywhere on the site.
 
 Preview locally:
 
