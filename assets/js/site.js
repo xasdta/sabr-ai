@@ -75,3 +75,31 @@ document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',(
   steps.forEach((b,i)=>{b.addEventListener('click',()=>pick(i));b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=(i+d+steps.length)%steps.length;pick(n);steps[n].focus();e.preventDefault();}});});
   if(steps.length)pick(0);
 }
+
+// Hero workflow card: light each service in turn, show its result, then loop
+{
+  const card=document.querySelector('[data-cycle]');
+  if(card&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const steps=[...card.querySelectorAll('.fc-s')];let i=0,timer=0,visible=true;
+    card.classList.add('anim');
+    const run=()=>{
+      clearTimeout(timer);if(!visible)return;
+      if(i===steps.length){timer=setTimeout(()=>{steps.forEach(s=>s.classList.remove('on','done'));i=0;run();},2600);return;}
+      steps.forEach((s,j)=>s.classList.toggle('on',j===i));
+      timer=setTimeout(()=>{steps[i].classList.add('done');i++;timer=setTimeout(run,900);},1300);
+    };
+    new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)run();else clearTimeout(timer);}).observe(card);
+  }
+}
+// Workflow pictures play when they scroll into view, and replay every few seconds while visible
+{
+  const blocks=[...document.querySelectorAll('[data-play]')];
+  if(blocks.length&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const replay=el=>{el.classList.remove('play');void el.offsetWidth;el.classList.add('play');};
+    const seen=new IntersectionObserver(es=>es.forEach(e=>{
+      const el=e.target;clearInterval(el._loop);
+      if(e.isIntersecting){replay(el);el._loop=setInterval(()=>replay(el),9000);}
+    }),{threshold:.35});
+    blocks.forEach(b=>seen.observe(b));
+  }
+}

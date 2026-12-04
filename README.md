@@ -36,19 +36,19 @@ Static site; no build step.
 
 | File | Purpose |
 |---|---|
-| `index.html` | Home: hero, why AI stalls, five stages, where to start, private AI summary, agents, demo, engagements (no prices), team, consultation form |
+| `index.html` | Home: hero with animated workflow card, the three services, how it works, demo, engagements (no prices), team, consultation form |
 | `private-ai.html` | Private AI Platform: who it's for, features, public-vs-private comparison, the pilot, plans, add-ons, example deployments |
 | `faq.html` | Frequently asked questions (with FAQ structured data) |
 | `assets/css/site.css` | Styles (plain CSS, design tokens on `:root`; `.dark` for navy bands) |
-| `assets/js/site.js` | Home page: five-stage tabs, demo scenario tabs, and the consultation form (posts to `/api/lead`) |
-| `assets/js/flow.js` | Animated background artwork for the navy bands (any element with `data-flow`), plus the phone menu |
+| `assets/js/site.js` | Home page: hero workflow card cycle, workflow animations that play on scroll, demo tabs, and the consultation form (posts to `/api/lead`) |
+| `assets/js/flow.js` | Constellation-network background for the navy bands (any element with `data-flow`), plus the phone menu |
 | `api/lead.js` | Saves each request to private Vercel Blob storage and emails intake@sabrsystems.com via Resend |
 | `assets/img/og.png` | Social preview image (1200×630) |
 | `vercel.json` | Redirects the old multi-page URLs to sections of the homepage |
 
 The header and footer are repeated in all three pages; change them in each. Pages use an inline SVG icon sprite at the top of `<body>`.
 
-Design: Plus Jakarta Sans throughout; white and navy with one cobalt accent; icon cards and product-style visuals. The background animation (`flow.js`) shows scattered data gathering into ordered streams; it pauses off screen and renders a still frame when the visitor prefers reduced motion. Buttons have no arrows. No prices are published anywhere on the site.
+Design: Plus Jakarta Sans throughout; white and navy with one cobalt accent; icon cards and product-style visuals. The background animation (`flow.js`) is a slow constellation network with pulses travelling along its links; it pauses off screen and renders a still frame when the visitor prefers reduced motion. Buttons have no arrows. No prices are published anywhere on the site.
 
 Preview locally:
 

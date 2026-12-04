@@ -17,11 +17,11 @@ Key facts:
 - Contact: intake@sabrsystems.com · https://sabrsystems.com/
 
 ## Pages
-- [Home](https://sabrsystems.com/): overview, why AI stalls, the five-stage architecture, where to start, private AI, AI agents, interactive demo, engagements, team and the consultation form
+- [Home](https://sabrsystems.com/): the three services (data ready for AI, private AI, AI agents), how it works, where to start, interactive demo, engagements, team and the consultation form
 - [Private AI Platform](https://sabrsystems.com/private-ai.html): who it is for, features, public API versus private comparison, the 30-day pilot, plans, add-ons and example deployments
-- [Why AI Fails on Unready Data](https://sabrsystems.com/#problem)
+- [What We Do](https://sabrsystems.com/#services)
 - [How It Works: Five-Stage Architecture](https://sabrsystems.com/#how)
-- [AI Agents & Business Automation](https://sabrsystems.com/#agents)
+- [AI Agents & Business Automation](https://sabrsystems.com/#svc-agents)
 - [Engagements & Plans](https://sabrsystems.com/#engagements)
 - [Book a Consultation](https://sabrsystems.com/#audit)
 - [FAQ](https://sabrsystems.com/faq.html)
