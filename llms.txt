@@ -3,11 +3,11 @@
 > Sabr Systems (Sabr AI) gets company data ready for AI, runs AI models privately on isolated GPU capacity, and builds the AI agents that put it to work. Based in Frisco, TX (Dallas–Fort Worth), serving clients across the US. On-site meetings available.
 
 Key facts:
-- Five stages: Map & Define, Connect, Transfer, Run, Automate. Clients whose data is already clean start at Stage 3. Clients who already use AI and need privacy and cost control start at Stage 4.
+- Three separate services, each available on its own or combined: (1) data readiness (making company databases understandable to AI), (2) a managed Private AI Platform, and (3) custom AI agents that automate routine work. None of them requires another.
 - Data services: database field & relationship mapping; a live, read-only cross-database query layer (MySQL, PostgreSQL, SQL Server, Oracle and major cloud databases); a high-speed columnar analytical store for LLM queries; custom AI agents for reporting and business automation; self-serve AI data access.
 - Private AI Platform: managed, OpenAI-compatible private inference endpoints on isolated GPU capacity rented from specialist providers (or inside the client's own cloud account), with data boundaries, usage and cost controls, request tracing, access controls, audit logs, policy routing between private models and public APIs, and optional fine-tuning and an agent runtime. Sabr Systems does not own data centers or GPUs.
-- Ways to start: a 14-day Data & AI Readiness Audit (fixed fee, credited in full toward the build) or a 30-day Private AI Pilot (fixed fee with compute included, partly credited toward a Private AI plan signed within 60 days).
-- Build: a turnkey data-to-AI setup delivered in 6–10 weeks at a fixed price.
+- Ways to start, by service: a 14-day data readiness audit (fixed fee, credited in full toward a data build), a 30-day Private AI pilot (fixed fee with compute included, partly credited toward a Private AI plan signed within 60 days), or a fixed-price build of a first AI agent.
+- Combined: any two or all three services together as one fixed-price project (6–10 weeks for all three).
 - Monthly plans: Private AI Starter (private gateway on shared capacity), Private AI Professional (one dedicated 80GB-class GPU included), Private AI Dedicated (two or more GPUs across two providers, written SLA), and Managed AI Data Engine & Agent Operations, also available as a full-stack managed bundle.
 - Add-ons: fine-tuning & evaluation, agent runtime & tracing, private networking & SSO, in-your-cloud deployment.
 - Pricing: every engagement is quoted in writing after a call; monthly plans combine a flat platform fee with compute passed through and itemized. Prices are not published.
@@ -20,7 +20,7 @@ Key facts:
 - [Home](https://sabrsystems.com/): the three services (data ready for AI, private AI, AI agents), how it works, where to start, interactive demo, engagements, team and the consultation form
 - [Private AI Platform](https://sabrsystems.com/private-ai.html): who it is for, features, public API versus private comparison, the 30-day pilot, plans, add-ons and example deployments
 - [What We Do](https://sabrsystems.com/#services)
-- [How It Works: Five-Stage Architecture](https://sabrsystems.com/#how)
+- [How It Works](https://sabrsystems.com/#how)
 - [AI Agents & Business Automation](https://sabrsystems.com/#svc-agents)
 - [Engagements & Plans](https://sabrsystems.com/#engagements)
 - [Book a Consultation](https://sabrsystems.com/#audit)
