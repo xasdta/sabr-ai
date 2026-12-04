@@ -18,18 +18,17 @@ Option A (disjointed or undefined tables) starts at Stage 1. Option B (data that
 
 ## Pricing
 
-| Step | Package | Price |
+| Step | Package | Terms |
 |---|---|---|
-| 1 | 14-Day Data Readiness & AI Architecture Audit | $18,500 (100% credited toward setup) |
-| 1 | 30-Day Private AI Pilot | $14,500 (half credited toward a plan signed within 60 days) |
-| 2 | Turnkey Data-to-AI Architecture, Analytical Store, Private Runtime & Agents | $75k–$140k, 6–10 weeks |
-| 3 | Private AI Starter | $2,500/mo + usage (provider cost plus 30%) |
-| 3 | Private AI Professional | $6,500/mo, one dedicated GPU included |
-| 3 | Private AI Dedicated | from $12,500/mo |
-| 3 | Managed AI Data Engine & Agent Operations | $9,500/mo or $99,000/yr |
-| 3 | Full-Stack Managed (Professional + Managed) | $14,500/mo |
+| 1 | 14-Day Data Readiness & AI Architecture Audit | Fixed fee, credited in full toward the build |
+| 1 | 30-Day Private AI Pilot | Fixed fee, compute included, partly credited toward a plan |
+| 2 | Turnkey Data-to-AI Architecture, Analytical Store, Private Runtime & Agents | Fixed price, 6–10 weeks |
+| 3 | Private AI Starter / Professional / Dedicated | Monthly platform fee, compute itemized |
+| 3 | Managed AI Data Engine & Agent Operations | Monthly or annual; full-stack bundle available |
 
-Add-ons: fine-tuning & evaluation (from $15,000), agent runtime ($1,500/mo), private networking & SSO ($750/mo), in-your-cloud deployment (from $25,000).
+Add-ons: fine-tuning & evaluation, agent runtime, private networking & SSO, in-your-cloud deployment.
+
+Prices are deliberately not published on the site; every engagement is quoted in writing after a call.
 
 ## Site structure
 
@@ -37,18 +36,19 @@ Static site; no build step.
 
 | File | Purpose |
 |---|---|
-| `index.html` | Home: hero, before/after, five stages, where to start, private AI summary, agents, demo, pricing, team, request form |
-| `private-ai.html` | Private AI Platform: who it's for, features, public-vs-private comparison, the pilot, plans, add-ons, worked examples |
+| `index.html` | Home: hero, why AI stalls, five stages, where to start, private AI summary, agents, demo, engagements (no prices), team, consultation form |
+| `private-ai.html` | Private AI Platform: who it's for, features, public-vs-private comparison, the pilot, plans, add-ons, example deployments |
 | `faq.html` | Frequently asked questions (with FAQ structured data) |
-| `assets/css/site.css` | Styles (plain CSS, design tokens on `:root`; `.t-dark` flips them for the evergreen bands) |
-| `assets/js/site.js` | Hero data-journey animation, demo scenario tabs, phone menu, and the request form (posts to `/api/lead`) |
+| `assets/css/site.css` | Styles (plain CSS, design tokens on `:root`; `.dark` for navy bands) |
+| `assets/js/site.js` | Home page: five-stage tabs, demo scenario tabs, and the consultation form (posts to `/api/lead`) |
+| `assets/js/flow.js` | Animated background artwork for the navy bands (any element with `data-flow`), plus the phone menu |
 | `api/lead.js` | Saves each request to private Vercel Blob storage and emails intake@sabrsystems.com via Resend |
 | `assets/img/og.png` | Social preview image (1200×630) |
 | `vercel.json` | Redirects the old multi-page URLs to sections of the homepage |
 
-The header and footer are repeated in all three pages; change them in each.
+The header and footer are repeated in all three pages; change them in each. Pages use an inline SVG icon sprite at the top of `<body>`.
 
-Design: Instrument Serif headlines, Instrument Sans text, JetBrains Mono labels; porcelain, evergreen and brass. Headings are sentence case. Buttons are solid pills with no arrows.
+Design: Plus Jakarta Sans throughout; white and navy with one cobalt accent; icon cards and product-style visuals. The background animation (`flow.js`) shows scattered data gathering into ordered streams; it pauses off screen and renders a still frame when the visitor prefers reduced motion. Buttons have no arrows. No prices are published anywhere on the site.
 
 Preview locally:
 

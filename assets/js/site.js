@@ -37,10 +37,10 @@ const D = [
    ga:"✓ Answered in 1.8 s on a private endpoint · Legal’s budget 41% used, alert at 80%" }
 ];
 const $=id=>document.getElementById(id);
-function show(i){const d=D[i];document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.i==i));
+function show(i){const d=D[i];document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.i==i?'true':'false'));
  $('d-q').textContent=d.q;$('d-bs').textContent=d.bs;$('d-bo').textContent=d.bo;$('d-bw').textContent=d.bw;
  $('d-gs').textContent=d.gs;$('d-go').textContent=d.go;$('d-ga').textContent=d.ga;
- $('d-bl').textContent=d.bl||'Without Sabr architecture';$('d-bp').textContent=d.bp||'Fails or times out';$('d-gp').textContent=d.gp||'Sub-second & automated';}
+ $('d-bl').textContent=d.bl||'Without Sabr AI';$('d-bp').textContent=d.bp||'Fails or times out';$('d-gp').textContent=d.gp||'Accurate & automated';}
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>show(+t.dataset.i)));show(0);
 // Audit form: saves the request via /api/lead; falls back to a pre-filled email if that fails
 const form=document.querySelector('.form');
@@ -52,35 +52,26 @@ form.addEventListener('submit',async e=>{
  try{
   const res=await fetch('/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});
   const out=await res.json().catch(()=>({}));
-  if(res.status===400){note.textContent=out.error||'Please check the form and try again.';btn.disabled=false;btn.textContent='Submit & schedule your call';return;}
+  if(res.status===400){note.textContent=out.error||'Please check the form and try again.';btn.disabled=false;btn.textContent='Request a consultation';return;}
   if(!res.ok)throw new Error(out.error);
-  form.innerHTML='<h3>Thank you, '+data.name.split(' ')[0].replace(/[<>&"]/g,'')+'. Your request is in.</h3><p class="form-done">A Senior Partner at Sabr Systems will reply to <b></b> to schedule your call. Questions in the meantime: intake@sabrsystems.com</p>';
+  form.innerHTML='<h3>Thank you, '+data.name.split(' ')[0].replace(/[<>&"]/g,'')+'. Your request is in.</h3><p class="form-done">A Senior Partner at Sabr Systems will email <b></b> to schedule your call. Questions in the meantime: intake@sabrsystems.com</p>';
   form.querySelector('.form-done b').textContent=data.email;
  }catch{
   const body=['Name: '+data.name,'Work email: '+data.email,'Company: '+data.company,'Role: '+data.role,'Starting point: '+data.start,'Where we are today: '+data.data,'','What we want AI to do:',data.goal].join('\n');
-  window.location.href='mailto:intake@sabrsystems.com?subject='+encodeURIComponent('Sabr AI request: '+data.company)+'&body='+encodeURIComponent(body);
+  window.location.href='mailto:intake@sabrsystems.com?subject='+encodeURIComponent('Sabr AI consultation request: '+data.company)+'&body='+encodeURIComponent(body);
   note.textContent='We couldn’t send that automatically, so your email app should open with your details filled in. You can also email intake@sabrsystems.com directly.';
-  btn.disabled=false;btn.textContent='Submit & schedule your call';
+  btn.disabled=false;btn.textContent='Request a consultation';
  }
 });
 
-// Phone menu closes when a link in it is chosen
-document.querySelectorAll('.mnav-panel a').forEach(a=>a.addEventListener('click',()=>a.closest('details').removeAttribute('open')));
-// Pricing and path buttons pre-select the matching starting point in the form
+// Engagement and path buttons pre-select the matching starting point in the form
 document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{const s=form.elements.start;if(s)s.value=a.dataset.pick;}));
 {const p=new URLSearchParams(location.search).get('start'),s=form.elements.start;if(p&&[...s.options].some(o=>o.value===p))s.value=p;}
 
-// Hero data journey: light each station in turn, send a packet down the pipe, then play that card's picture
+// Five stages: one panel at a time (all panels stay visible without JavaScript)
 {
-  const st=[...document.querySelectorAll('.jp-flow [data-st]')],pipes=[...document.querySelectorAll('.jp-flow [data-pipe]')];
-  const DWELL=[1600,3000,3200,3200];
-  const restart=(el,cls)=>{el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)};
-  let s=0;
-  function step(){
-    st.forEach((e,i)=>{e.classList.toggle('jp-on',i===s);if(i!==s)e.classList.remove('jp-play')});
-    if(s===0)st.forEach(e=>e.classList.remove('jp-seen'));
-    st[s].classList.add('jp-seen');if(s>0)restart(st[s],'jp-play');
-    setTimeout(()=>{if(s<3){restart(pipes[s],'jp-go');s++;setTimeout(step,900)}else{s=0;setTimeout(step,600)}},DWELL[s]);
-  }
-  if(st.length&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js-jp');step()}
+  const steps=[...document.querySelectorAll('.step')],panels=steps.map(b=>document.getElementById(b.getAttribute('aria-controls')));
+  const pick=i=>{steps.forEach((b,j)=>{b.setAttribute('aria-selected',i===j?'true':'false');b.tabIndex=i===j?0:-1;panels[j].hidden=i!==j;});};
+  steps.forEach((b,i)=>{b.addEventListener('click',()=>pick(i));b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=(i+d+steps.length)%steps.length;pick(n);steps[n].focus();e.preventDefault();}});});
+  if(steps.length)pick(0);
 }

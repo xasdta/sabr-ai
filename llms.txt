@@ -6,21 +6,22 @@ Key facts:
 - Five stages: Map & Define, Connect, Transfer, Run, Automate. Clients whose data is already clean start at Stage 3. Clients who already use AI and need privacy and cost control start at Stage 4.
 - Data services: database field & relationship mapping; a live, read-only cross-database query layer (MySQL, PostgreSQL, SQL Server, Oracle and major cloud databases); a high-speed columnar analytical store for LLM queries; custom AI agents for reporting and business automation; self-serve AI data access.
 - Private AI Platform: managed, OpenAI-compatible private inference endpoints on isolated GPU capacity rented from specialist providers (or inside the client's own cloud account), with data boundaries, usage and cost controls, request tracing, access controls, audit logs, policy routing between private models and public APIs, and optional fine-tuning and an agent runtime. Sabr Systems does not own data centers or GPUs.
-- Ways to start: 14-Day Data & AI Readiness Audit ($18,500 fixed, credited in full toward full setup) or a 30-Day Private AI Pilot ($14,500 fixed, half credited toward a Private AI plan signed within 60 days).
-- Turnkey setup: $75k–$140k, delivered in 6–10 weeks.
-- Monthly plans: Private AI Starter ($2,500/mo plus usage at provider cost plus 30%); Private AI Professional ($6,500/mo including one dedicated 80GB-class GPU); Private AI Dedicated (from $12,500/mo, two or more dedicated GPUs across two providers); Managed AI Data Engine & Agent Operations ($9,500/mo or $99,000/yr); Full-Stack Managed ($14,500/mo).
-- Add-ons: fine-tuning & evaluation (from $15,000 per model); agent runtime & tracing ($1,500/mo); private networking & SSO ($750/mo); in-your-cloud deployment (from $25,000 one-time).
+- Ways to start: a 14-day Data & AI Readiness Audit (fixed fee, credited in full toward the build) or a 30-day Private AI Pilot (fixed fee with compute included, partly credited toward a Private AI plan signed within 60 days).
+- Build: a turnkey data-to-AI setup delivered in 6–10 weeks at a fixed price.
+- Monthly plans: Private AI Starter (private gateway on shared capacity), Private AI Professional (one dedicated 80GB-class GPU included), Private AI Dedicated (two or more GPUs across two providers, written SLA), and Managed AI Data Engine & Agent Operations, also available as a full-stack managed bundle.
+- Add-ons: fine-tuning & evaluation, agent runtime & tracing, private networking & SSO, in-your-cloud deployment.
+- Pricing: every engagement is quoted in writing after a call; monthly plans combine a flat platform fee with compute passed through and itemized. Prices are not published.
 - Trust: data layer runs inside the client's private cloud; read-only access to production; prompts and outputs are never used for training and are not retained unless logging is turned on; mutual NDA before any schema review; fixed-price engagements with compute itemized.
 - Team: senior Data & AI engineers with S&P 500 experience; 25+ years collective software, database and infrastructure experience.
 - Service area: clients across the US, delivered remotely; on-site workshops and readouts across Dallas–Fort Worth (Frisco, Plano, McKinney, Dallas, Irving, Fort Worth, Arlington and nearby).
 - Contact: intake@sabrsystems.com · https://sabrsystems.com/
 
 ## Pages
-- [Home](https://sabrsystems.com/): overview, before & after, the five-stage architecture, where to start, private AI, AI agents, interactive demo, pricing, team and the request form
-- [Private AI Platform](https://sabrsystems.com/private-ai.html): who it is for, features, public API versus private comparison, the 30-day pilot, plans, add-ons and worked pricing examples
+- [Home](https://sabrsystems.com/): overview, why AI stalls, the five-stage architecture, where to start, private AI, AI agents, interactive demo, engagements, team and the consultation form
+- [Private AI Platform](https://sabrsystems.com/private-ai.html): who it is for, features, public API versus private comparison, the 30-day pilot, plans, add-ons and example deployments
 - [Why AI Fails on Unready Data](https://sabrsystems.com/#problem)
-- [How It Works: Five-Stage Architecture](https://sabrsystems.com/#architecture)
+- [How It Works: Five-Stage Architecture](https://sabrsystems.com/#how)
 - [AI Agents & Business Automation](https://sabrsystems.com/#agents)
-- [Pricing](https://sabrsystems.com/#pricing)
-- [Book an Audit or Pilot](https://sabrsystems.com/#audit)
+- [Engagements & Plans](https://sabrsystems.com/#engagements)
+- [Book a Consultation](https://sabrsystems.com/#audit)
 - [FAQ](https://sabrsystems.com/faq.html)
