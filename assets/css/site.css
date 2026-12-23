@@ -788,3 +788,7 @@ code{font:600 .86em/1 ui-monospace,SFMono-Regular,Menlo,monospace;background:var
   .aur i{animation:none}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* Hero: one short line under the headline; the card carries the detail */
+.hero .lede-short{font-size:22px;line-height:1.5;max-width:520px;text-wrap:balance}
+@media (max-width:600px){.hero .lede-short{font-size:18.5px}}
