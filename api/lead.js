@@ -1,4 +1,4 @@
-// Audit and private AI pilot request intake: validates the form, stores each lead as a private
+// Contact form intake: validates the form, stores each lead as a private
 // JSON file in the sabr-ai-leads Blob store, and optionally emails a
 // notification when RESEND_API_KEY and LEAD_NOTIFY_EMAIL are configured.
 import { put } from '@vercel/blob';
@@ -57,20 +57,20 @@ async function notify(record) {
   if (!RESEND_API_KEY || !LEAD_NOTIFY_EMAIL) return;
 
   const text = [
-    `New Sabr AI request (${record.id})`,
+    `New Sabr Systems request (${record.id})`,
     '',
     `Name: ${record.name}`,
     `Work email: ${record.email}`,
     `Company: ${record.company}`,
-    `Role: ${record.role}`,
-    `Starting point: ${record.start || '(not provided)'}`,
-    `Where they are today: ${record.data}`,
+    record.role ? `Role: ${record.role}` : null,
+    `Needs help with: ${record.start || '(not provided)'}`,
+    record.data ? `Where they are today: ${record.data}` : null,
     '',
-    'What they want AI to do:',
+    'What they’d like to get done:',
     record.goal || '(not provided)',
     '',
     `Received: ${record.receivedAt}`,
-  ].join('\n');
+  ].filter(line => line !== null).join('\n');
 
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',

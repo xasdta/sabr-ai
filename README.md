@@ -1,56 +1,54 @@
-# Sabr AI — Data Ready for AI, Models Run Privately, Agents Put to Work
+# Sabr Systems website
 
-**AI Data Readiness, a Private AI Platform & AI Agents**, by Sabr Systems LLC.
+Marketing site for **Sabr Systems LLC** (also known as Sabr AI): clean data, private AI and AI agents for business.
 
-Live site: https://sabrsystems.com (also https://sabr-ai.vercel.app)
+Live site: https://sabrsystems.com (also https://sabr-ai.vercel.app). Pushing `main` deploys to production.
 
 ## What we sell
 
-Five stages. Clients start at the one they need.
+Three completely separate services. None depends on another; clients can buy one, two or all three.
 
-1. **Map & Define:** clean up and map cryptic database fields, status codes, and table relationships into a plain-English dictionary, and lock in official KPI formulas so LLMs understand the data.
-2. **Connect:** a unified, read-only query layer that joins MySQL, PostgreSQL, SQL Server, Oracle, and cloud databases in one live catalog.
-3. **Transfer:** stream mapped data into a high-speed columnar analytical store, structured in the right format for LLM queries, so AI queries don't run against production databases.
-4. **Run:** a managed Private AI Platform. OpenAI-compatible endpoints on isolated GPU capacity we rent from specialist providers (or in the client's cloud), with data boundaries, cost controls, tracing and audit logs.
-5. **Automate:** AI agents that act on new data within seconds, covering reporting, self-serve data access, and business workflow automation, with tracing, spend limits and approval gates.
+| Service | In plain words | First project | After that |
+|---|---|---|---|
+| **Data ready for AI** | We clean up messy data and bring it together | 14-day data audit (fixed fee, taken off the full project) | Full data cleanup, up to 12 databases, fixed price |
+| **Private AI** | Use AI without giving away private information | 30-day private AI pilot (fixed fee, partly taken off a plan) | Monthly plan: Starter, Professional or Dedicated |
+| **AI agents** | Hand off the routine work | First AI agent, fixed price | Ongoing care, monthly or yearly |
 
-Option A (disjointed or undefined tables) starts at Stage 1. Option B (data that's already clean) starts at Stage 3. Option C (already using AI, needs privacy and cost control) starts at Stage 4.
+All three together: one team, one fixed price, 6 to 10 weeks. Prices are deliberately not published anywhere on the site.
 
-## Pricing
+## Files
 
-| Step | Package | Terms |
-|---|---|---|
-| 1 | 14-Day Data Readiness & AI Architecture Audit | Fixed fee, credited in full toward the build |
-| 1 | 30-Day Private AI Pilot | Fixed fee, compute included, partly credited toward a plan |
-| 2 | Turnkey Data-to-AI Architecture, Analytical Store, Private Runtime & Agents | Fixed price, 6–10 weeks |
-| 3 | Private AI Starter / Professional / Dedicated | Monthly platform fee, compute itemized |
-| 3 | Managed AI Data Engine & Agent Operations | Monthly or annual; full-stack bundle available |
-
-Add-ons: fine-tuning & evaluation, agent runtime, private networking & SSO, in-your-cloud deployment.
-
-Prices are deliberately not published on the site; every engagement is quoted in writing after a call.
-
-## Site structure
-
-Static site; no build step.
+Static site, no build step.
 
 | File | Purpose |
 |---|---|
-| `index.html` | Home: hero with animated workflow card, the three services, how it works, demo, engagements (no prices), team, consultation form |
-| `private-ai.html` | Private AI Platform: who it's for, features, public-vs-private comparison, the pilot, plans, add-ons, example deployments |
-| `faq.html` | Frequently asked questions (with FAQ structured data) |
-| `assets/css/site.css` | Styles (plain CSS, design tokens on `:root`; `.day` for the light gradient bands that carry the background animation) |
-| `assets/js/site.js` | Home page: hero workflow card cycle, workflow animations that play on scroll, demo tabs, and the consultation form (posts to `/api/lead`) |
-| `assets/js/flow.js` | Constellation-network background for the navy bands (any element with `data-flow`), plus the phone menu |
-| `api/lead.js` | Saves each request to private Vercel Blob storage and emails intake@sabrsystems.com via Resend |
-| `assets/img/og.png` | Social preview image (1200×630) |
-| `vercel.json` | Redirects the old multi-page URLs to sections of the homepage |
+| `index.html` | Home: the three services, everyday examples, where to start, how it works, team and promises, contact form |
+| `private-ai.html` | Private AI: what you get, public and private AI side by side, the pilot, the plans |
+| `faq.html` | Common questions (with FAQ structured data) |
+| `assets/css/site.css` | All styles |
+| `assets/js/site.js` | Header, phone menu, example button and the contact form (posts to `/api/lead`) |
+| `assets/js/worlds.js` | The animated 3D scenes: `islands`, `machine`, `dome`, `team`, `safe`, `sky` |
+| `assets/img/world-*.webp` | A still picture of each scene, shown until the 3D is ready and when a browser can't run it |
+| `assets/img/og.png` | Social preview image (1200x630) |
+| `api/lead.js` | Saves each request to private Vercel Blob storage and emails it via Resend |
+| `scripts/leads.js` | Prints stored requests (`npm run leads`) |
+| `vercel.json` | Redirects old page addresses to sections of the home page |
 
-The header and footer are repeated in all three pages; change them in each. Pages use an inline SVG icon sprite at the top of `<body>`.
+The header, footer and organization data are repeated in all three pages; change them in each.
 
-Design ("Daylight", chosen by the owner): Figtree throughout; light bands with soft blue and teal light, one blue accent (#3B5BFD), pill buttons, rounded cards, light footer. Copy is plain English for business readers: no field codes or developer jargon in the main pages. The background animation (`flow.js`) is a slow constellation network with pulses travelling along its links; it pauses off screen and renders a still frame when the visitor prefers reduced motion. Buttons have no arrows. No prices are published anywhere on the site.
+## Design: "Islands"
 
-Preview locally:
+Toy-like 3D worlds, one colour per service: coral for data, deep teal for private AI, yellow for AI agents. Font: Onest. The scenes use three.js, loaded from cdnjs (with an integrity check) after the page is readable. They run only while visible, stop with the "Pause animations" button in the footer, and hold still when a visitor prefers reduced motion.
+
+## Writing rules
+
+- Write for a business owner, not a developer. Short sentences, everyday words, no jargon.
+- Explain any term that isn't obvious the first time, such as "AI agent" and "private AI".
+- Never present the services as steps that depend on each other.
+- No prices, and no security or uptime claims we can't back up.
+- No arrows in buttons.
+
+## Preview locally
 
 ```bash
 python3 -m http.server 8080   # open http://localhost:8080

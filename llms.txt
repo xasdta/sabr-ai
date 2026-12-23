@@ -1,27 +1,23 @@
 # Sabr Systems (Sabr AI)
 
-> Sabr Systems (Sabr AI) gets company data ready for AI, runs AI models privately on isolated GPU capacity, and builds the AI agents that put it to work. Based in Frisco, TX (Dallas–Fort Worth), serving clients across the US. On-site meetings available.
+> Sabr Systems helps businesses use AI. It offers three separate services: cleaning up and connecting company data so AI can give reliable answers, setting up private AI that keeps information under the client's control, and building AI agents that handle routine work. Based in Frisco, TX (Dallas-Fort Worth), working with companies across the US.
 
 Key facts:
-- Three separate services, each available on its own or combined: (1) data readiness (a clean, connected layer over messy company databases, so teams can ask questions and build automations with any AI model), (2) a managed Private AI Platform, and (3) custom AI agents that automate routine work. None of them requires another.
-- Data services: database field & relationship mapping; a live, read-only cross-database query layer (MySQL, PostgreSQL, SQL Server, Oracle and major cloud databases); a high-speed columnar analytical store for LLM queries; custom AI agents for reporting and business automation; self-serve AI data access.
-- Private AI Platform: managed, OpenAI-compatible private inference endpoints on isolated GPU capacity rented from specialist providers (or inside the client's own cloud account), with data boundaries, usage and cost controls, request tracing, access controls, audit logs, policy routing between private models and public APIs, and optional fine-tuning and an agent runtime. Sabr Systems does not own data centers or GPUs.
-- Ways to start, by service: a 14-day data readiness audit (fixed fee, credited in full toward a data build), a 30-day Private AI pilot (fixed fee with compute included, partly credited toward a Private AI plan signed within 60 days), or a fixed-price build of a first AI agent.
-- Combined: any two or all three services together as one fixed-price project (6–10 weeks for all three).
-- Monthly plans: Private AI Starter (private gateway on shared capacity), Private AI Professional (one dedicated 80GB-class GPU included), Private AI Dedicated (two or more GPUs across two providers, written SLA), and Managed AI Data Engine & Agent Operations, also available as a full-stack managed bundle.
-- Add-ons: fine-tuning & evaluation, agent runtime & tracing, private networking & SSO, in-your-cloud deployment.
-- Pricing: every engagement is quoted in writing after a call; monthly plans combine a flat platform fee with compute passed through and itemized. Prices are not published.
-- Trust: data layer runs inside the client's private cloud; read-only access to production; prompts and outputs are never used for training and are not retained unless logging is turned on; mutual NDA before any schema review; fixed-price engagements with compute itemized.
-- Team: senior Data & AI engineers with S&P 500 experience; 25+ years collective software, database and infrastructure experience.
-- Service area: clients across the US, delivered remotely; on-site workshops and readouts across Dallas–Fort Worth (Frisco, Plano, McKinney, Dallas, Irving, Fort Worth, Arlington and nearby).
-- Contact: intake@sabrsystems.com · https://sabrsystems.com/
+- Three separate services. Each one works on its own; none depends on another, and they can be combined.
+- 1. Data ready for AI: gives every field a plain name, connects databases (MySQL, PostgreSQL, SQL Server, Oracle and the major cloud databases), matches the same customer or order across systems, agrees on how figures such as profit and stock are calculated, keeps everything up to date, and controls who sees what. Original data is only read, never changed.
+- 2. Private AI: an AI set up for one company and run by Sabr Systems on servers it rents from specialist providers, or in the client's own cloud on the Dedicated plan. Information is never used to train AI and is not saved unless the client asks. Includes rules for what must stay private, spending limits by team, and a record of who used it. Sabr Systems does not own data centers.
+- 3. AI agents: software that does a job from start to finish, such as checking stock and preparing reorders. Agents only use approved systems, ask a person before anything important, keep a record of every step and have a spending limit.
+- Ways to start: a 14-day data audit (fixed fee, taken off the price of the full project), a 30-day private AI pilot (fixed fee, partly taken off a private AI plan signed within 60 days), or a first AI agent for one routine job (fixed price).
+- All three together: one team, one fixed price, 6 to 10 weeks.
+- Private AI plans: Starter (shared servers, kept separate), Professional (one server reserved for the client), Dedicated (two or more reserved servers with backup, written service agreement). AI can also be trained on the client's own documents.
+- Pricing: quoted in writing after a call. Projects have a fixed price; private AI plans are a flat monthly fee with server costs listed separately. Prices are not published.
+- Trust: NDA signed before any data is seen; original data never changed; client information never used to train AI.
+- Team: senior engineers with experience from S&P 500 companies and more than 25 combined years in software and data. The first call is with a senior partner.
+- In-person meetings available across Dallas-Fort Worth (Frisco, Plano, McKinney, Dallas, Irving, Fort Worth, Arlington and nearby).
+- Contact: intake@sabrsystems.com, https://sabrsystems.com/
 
 ## Pages
-- [Home](https://sabrsystems.com/): the three services (data ready for AI, private AI, AI agents), how it works, where to start, interactive demo, engagements, team and the consultation form
-- [Private AI Platform](https://sabrsystems.com/private-ai.html): who it is for, features, public API versus private comparison, the 30-day pilot, plans, add-ons and example deployments
-- [What We Do](https://sabrsystems.com/#services)
-- [How It Works](https://sabrsystems.com/#how)
-- [AI Agents & Business Automation](https://sabrsystems.com/#svc-agents)
-- [Engagements & Plans](https://sabrsystems.com/#engagements)
-- [Book a Consultation](https://sabrsystems.com/#audit)
-- [FAQ](https://sabrsystems.com/faq.html)
+- [Home](https://sabrsystems.com/): the three services, everyday examples, where to start, how it works, who you work with, and the contact form
+- [Private AI](https://sabrsystems.com/private-ai.html): what you get, public and private AI side by side, the 30-day pilot and the three plans
+- [Common questions](https://sabrsystems.com/faq.html): cost, timing, where information goes, and what private AI and AI agents are
+- [Book a call](https://sabrsystems.com/#talk)

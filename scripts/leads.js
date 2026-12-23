@@ -17,7 +17,8 @@ for (const blob of blobs) {
   const res = await get(blob.pathname, { access: 'private' });
   const lead = JSON.parse(await new Response(res.stream).text());
   console.log(`\n${lead.receivedAt}  ${lead.company}  (${lead.id})`);
-  console.log(`  ${lead.name} <${lead.email}> · ${lead.role}`);
-  console.log(`  Data: ${lead.data}`);
+  console.log(`  ${lead.name} <${lead.email}>${lead.role ? ` · ${lead.role}` : ''}`);
+  if (lead.start) console.log(`  Needs help with: ${lead.start}`);
+  if (lead.data) console.log(`  Data: ${lead.data}`);
   if (lead.goal) console.log(`  Goal: ${lead.goal.replace(/\n/g, '\n        ')}`);
 }
